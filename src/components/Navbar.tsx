@@ -19,7 +19,7 @@ export default function Navbar({ onSearchOpen }: { onSearchOpen: () => void }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 no-underline shrink-0">
-            <img src="/logo.png" alt="Potato IDE" className="w-9 h-9 neo-border-2 rounded-lg p-0.5" />
+            <img src="./logo.png" alt="Potato IDE" className="w-9 h-9 neo-border-2 rounded-lg p-0.5" />
             <span className="font-bold text-xl text-ink tracking-tight hidden sm:block" style={{ fontFamily: 'var(--font-display)' }}>
               Potato<span className="text-potato-gold-deep"> IDE</span>
             </span>

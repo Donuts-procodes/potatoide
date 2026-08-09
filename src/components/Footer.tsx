@@ -10,7 +10,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src="/logo.png" alt="Potato IDE" className="w-8 h-8 rounded-lg border-2 border-white/30 p-0.5" />
+              <img src="./logo.png" alt="Potato IDE" className="w-8 h-8 rounded-lg border-2 border-white/30 p-0.5" />
               <span className="font-bold text-lg">Potato IDE</span>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
