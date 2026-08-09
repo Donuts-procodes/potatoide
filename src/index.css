@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* ── Neo-Brutalism Design System ── */
+
+@theme {
+  --color-canvas: #FDF8F0;
+  --color-canvas-alt: #F5EDE0;
+  --color-ink: #1A1A1A;
+  --color-ink-pure: #000000;
+  --color-potato-gold: #FFE169;
+  --color-potato-gold-deep: #FFD026;
+  --color-coral: #FF6B6B;
+  --color-coral-light: #FDA4AF;
+  --color-teal: #4ECDC4;
+  --color-teal-light: #99F6E4;
+  --color-lavender: #C084FC;
+  --color-lavender-light: #DDD6FE;
+  --color-lime: #86EFAC;
+  --color-lime-deep: #4ADE80;
+  --color-sky: #7DD3FC;
+  --color-sky-deep: #38BDF8;
+  --color-peach: #FBBF24;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', 'JetBrains Mono', monospace;
+
+  --shadow-neo-sm: 3px 3px 0px 0px #000;
+  --shadow-neo: 5px 5px 0px 0px #000;
+  --shadow-neo-lg: 8px 8px 0px 0px #000;
+  --shadow-neo-xl: 12px 12px 0px 0px #000;
+  --shadow-neo-hover: 2px 2px 0px 0px #000;
+  --shadow-neo-active: 0px 0px 0px 0px #000;
+}
+
+/* ── Base ── */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-potato-gold);
+  color: var(--color-ink-pure);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--color-canvas-alt); border-left: 2px solid var(--color-ink-pure); }
+::-webkit-scrollbar-thumb { background: var(--color-potato-gold); border: 2px solid var(--color-ink-pure); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-potato-gold-deep); }
+
+/* ── Neo-Brutalism Component Utilities ── */
+
+.neo-border {
+  border: 3px solid #000;
+}
+
+.neo-border-2 {
+  border: 2px solid #000;
+}
+
+.neo-shadow {
+  box-shadow: var(--shadow-neo);
+}
+
+.neo-shadow-sm {
+  box-shadow: var(--shadow-neo-sm);
+}
+
+.neo-shadow-lg {
+  box-shadow: var(--shadow-neo-lg);
+}
+
+.neo-btn {
+  border: 3px solid #000;
+  box-shadow: var(--shadow-neo);
+  font-family: var(--font-display);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.neo-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-neo-hover);
+}
+
+.neo-btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: var(--shadow-neo-active);
+}
+
+.neo-card {
+  border: 3px solid #000;
+  box-shadow: var(--shadow-neo);
+  background: white;
+  transition: all 0.15s ease;
+}
+
+.neo-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-neo-lg);
+}
+
+/* ── Floating Stickers ── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(var(--rotation, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--rotation, 0deg)); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoom-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 2s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-slide-down { animation: slide-down 0.2s ease-out forwards; }
+.animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+.animate-zoom-in { animation: zoom-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ── Code Block Styles ── */
+
+.code-line {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.code-keyword { color: #C084FC; }
+.code-string { color: #86EFAC; }
+.code-comment { color: #6B7280; font-style: italic; }
+.code-function { color: #7DD3FC; }
+.code-number { color: #FBBF24; }
+.code-type { color: #4ECDC4; }
+
+/* ── Dotted Grid Background ── */
+.dot-grid {
+  background-image: radial-gradient(circle, #d1d5db 1px, transparent 1px);
+  background-size: 24px 24px;
+}
